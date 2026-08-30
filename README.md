@@ -15,15 +15,25 @@ Chronological analysis of the physical signal timeline proves that this is a **n
 
 ---
 
+---
+
 ## 📊 2. Physical Signal Properties (The Timeline Reality)
 
-Signal capturing conducted directly behind the demodulation stage of the IR receiver (chronological signal flow from left to right) yields the following precise timings:
+Direct measurements conducted at the transmitter diode of the remote control deliver absolute physical clarity. While legacy community documentation claims a 36 kHz carrier frequency, hardware-level diagnostics disprove this assumption:
 
+*   **Carrier Frequency:** **38.31 kHz** (Measured pulse period duration of exactly `26.1 µs`).
+*   **Signal Asymmetry (Duty Cycle):** The carrier wave is intentionally asymmetric to optimize battery power consumption and minimize thermal stress on the IR diode:
+    *   **ON-Time (Pulse):** `9.0 µs`
+    *   **OFF-Time (Pause):** `17.1 µs`
+    *   
 *   **Header (Start Bit):** Mark: `~3200 µs` | Space: `~1580 µs`
 *   **Bit Coding (Pulse Distance Modulation):**
     *   Constant base burst (Mark): `~440 µs`
     *   **Logical "0" (short pause):** Space `~360 µs` → Total bit length: `~800 µs`
     *   **Logical "1" (long pause):** Space `~1160 µs` → Total bit length: `~1600 µs`
+
+---
+
 
 ### ⚠️ The LSB Fallacy: Irrefutable Bit Proof of Byte 0
 When a button is pressed, a logic analyzer captures the following chronological pattern for the first 8 bits (moving strictly from left to right):
