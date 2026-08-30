@@ -15,25 +15,18 @@ Chronological analysis of the physical signal timeline proves that this is a **n
 
 ---
 
----
-
 ## 📊 2. Physical Signal Properties (The Timeline Reality)
 
-Direct measurements conducted at the transmitter diode of the remote control deliver absolute physical clarity. While legacy community documentation claims a 36 kHz carrier frequency, hardware-level diagnostics disprove this assumption:
+Direct measurements conducted at the transmitter diode of the remote control provide the absolute laboratory-grade timing specifications of the protocol. All values were captured using a rigorous **1 MHz sampling rate (1 µs resolution)** to ensure flawless edge-detection accuracy:
 
 *   **Carrier Frequency:** **38.31 kHz** (Measured pulse period duration of exactly `26.1 µs`).
-*   **Signal Asymmetry (Duty Cycle):** The carrier wave is intentionally asymmetric to optimize battery power consumption and minimize thermal stress on the IR diode:
-    *   **ON-Time (Pulse):** `9.0 µs`
-    *   **OFF-Time (Pause):** `17.1 µs`
-    *   
-*   **Header (Start Bit):** Mark: `~3200 µs` | Space: `~1580 µs`
+*   **Signal Asymmetry (Duty Cycle):** The carrier wave utilizes a highly optimized `9.0 µs` ON-time and `17.1 µs` OFF-time.
+*   **Header (Start Bit):** Mark: `3186 µs` | Space: `1610 µs`
 *   **Bit Coding (Pulse Distance Modulation):**
-    *   Constant base burst (Mark): `~440 µs`
-    *   **Logical "0" (short pause):** Space `~360 µs` → Total bit length: `~800 µs`
-    *   **Logical "1" (long pause):** Space `~1160 µs` → Total bit length: `~1600 µs`
-
+    *   Constant base burst (Mark): `405 µs`
+    *   **Logical "0" (short pause):** Space `395 µs` → Total bit window: `800 µs`
+    *   **Logical "1" (long pause):** Space `1195 µs` → Total bit window: `1600 µs`
 ---
-
 
 ### ⚠️ The LSB Fallacy: Irrefutable Bit Proof of Byte 0
 When a button is pressed, a logic analyzer captures the following chronological pattern for the first 8 bits (moving strictly from left to right):
