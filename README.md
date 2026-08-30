@@ -89,3 +89,83 @@ Documenting the MHI IR protocol as an LSB-first system is a legacy software arti
 
 ---
 *Q.E.D. – The physical timeline never lies.*
+
+---
+
+## 💻 8. The Decoder Routine (LGT8F328P / Arduino)
+
+Below is the optimized, dynamic sampling routine used to capture the true MSB-first bitstream. It utilizes a `loop()`-driven event timeout to safely terminate packets and filters trailing edge header glitches by forcing `duration = 0`. The console output dynamically replaces empty buffer space with `__` layout masks based on bit counts.
+
+```cpp
+// August 2026 by GeorgHelmut
+// Tested with LGT8F328P board
+// SAMPLING the MHI IR-REMOTE using an IR-detector connected to Pin 2
+
+volatile unsigned long last, duration, timer, event_last;
+volatile uint16_t event_old, event;
+volatile uint8_t n = 0, header = 0, w[22];
+
+void setup() {
+  Serial.begin(115200);
+  attachInterrupt(digitalPinToInterrupt(2), rxISR, CHANGE);
+}
+
+void loop() {
+  if (event != event_old) {
+    event_old = event;
+    event_last = millis();
+  }
+  
+  // Timeout detection: trigger processing 300ms after the last IR edge
+  if (millis() - event_last > 300 && (header & 0x03) == 0x03) {
+    noInterrupts();
+    for (int k = 0; k < 22; k++) {
+      if (k < (n >> 3)) { // Only print filled bytes
+        if (w[k] < 0x10) Serial.print("0");
+        Serial.print(w[k], HEX);
+      } else {
+        Serial.print("__"); // Placeholder for empty buffer space
+      }
+      Serial.print(" ");
+    }
+    Serial.print("   n=");
+    Serial.print(n);
+    Serial.println(" bits");
+    
+    // System reset for the next packet frame
+    for (int i = 0; i < 22; i++) w[i] = 0;
+    header = 0;
+    n = 0;
+    interrupts();
+  }
+}
+
+void rxISR() {
+  event++;
+  duration = micros() - last;
+  if (duration > 200) {  // Short glitches are filtered out
+    last = micros();
+    
+    // HEADER RESETS
+    if (header == 1 && (duration < 1400 || duration > 1800)) header = 0;
+    
+    // HEADER DETECTION
+    if (duration > 3100 && duration < 3300 && !header) { header |= 1; }
+    if (duration > 1400 && duration < 1800 && header == 1) {
+      header |= 0x03;
+      duration = 0; // Forced zero clears the trailing edge via the glitch filter
+    }
+    
+    // RECEIVING DATA
+    if ((header & 0x03) == 0x03 && duration > 200 && duration < 1800) {
+      if (header & 0x10) {  // Skip the signal bursts
+        if (duration > 300 && duration < 500)   { bitClear(w[n >> 3], 7 - n % 8); }
+        if (duration > 1100 && duration < 1800) { bitSet(w[n >> 3], 7 - n % 8); }
+        n++;
+      }
+      header ^= 0x10;  // Toggle to skip the next burst edge
+    }
+  }
+}
+```
+
