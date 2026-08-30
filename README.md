@@ -3,9 +3,6 @@ Absolute physical &amp; mathematical proof shifting the MHI IR protocol from LSB
 
 ### The physical and mathematical reality of Mitsubishi Heavy Industries AC infrared frames
 
-[![Language](https://shields.io)](#)
-[![Platform](https://shields.io)](#)
-
 ---
 
 ## 🔎 1. Introduction & Problem Statement
