@@ -1,9 +1,6 @@
 # Mitsubishi MHI-IR-Gateway: Logic Decoded
 ### The physical and mathematical reality of Mitsubishi Heavy Industries AC infrared frames
 
-[![Language](https://shields.io)](#)
-[![Platform](https://shields.io)](#)
-[![Source Code](https://shields.io)](./MHI_Decoder.ino)
 
 ---
 
@@ -75,13 +72,7 @@ When an 8-bit register (`uint8_t`) accumulates all 11 bytes of the frame, the au
 
 ---
 
-## 💻 4. Firmware Implementation
-The full production-ready decoder software for LGT8F328P / Arduino AVR is attached. 
-
-
----
-
-## 🔀 5. The 17-Byte Extended Mode (Timer & Sleep)
+## 🔀 4. The 17-Byte Extended Mode (Timer & Sleep)
 
 When time-critical automation features (such as Sleep modes or Absolute 10-minute clock grids) are deployed on the remote control, the protocol automatically enters an **Extended Frame Mode**. 
 
@@ -101,9 +92,8 @@ The 6 extra trailing bytes continue the strict structural rule of complementary 
 *   **Bytes 15 & 16 (OFF-Timer / Sleep Offset):** Encodes the remaining runtime execution window. Byte 16 is the exact bitwise inversion of Byte 15 (`~Byte 15`).
 
 ---
----
 
-## 💻 6. Firmware Implementation (LGT8F328P / Arduino)
+## 💻 5. Firmware Implementation (LGT8F328P / Arduino)
 
 Below is the complete production-ready analyzer and decoder sketch. It deploys an event-driven loop timeout to slice transmission frames, validates signatures and inversion checksums, and filters out extended 17-byte blocks before parsing standard 11-byte climate controls into readable terminal definitions.
 
